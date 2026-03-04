@@ -1,0 +1,441 @@
+{% load static %}
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Vehicle Stock | Denfri Motors - Premium Vehicle Importers</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+    <style type="text/tailwindcss">
+        :root {
+            --primary-color: #e11d48;
+            --denfri-black: #0a0a0a;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Manrope', sans-serif;
+            scroll-behavior: smooth;
+            background: #0a0a0a;
+            color: #f1f5f9;
+        }
+        
+        .glass-nav {
+            background: rgba(10, 10, 10, 0.6);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(225, 29, 72, 0.2);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 3rem;
+            letter-spacing: -0.02em;
+        }
+        
+        .section-title .highlight {
+            color: #e11d48;
+        }
+        
+        .glass-badge {
+            background: rgba(225, 29, 72, 0.2);
+            border: 1px solid rgba(225, 29, 72, 0.5);
+            backdrop-filter: blur(10px);
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1);
+        }
+        
+        .btn-primary {
+            background: rgba(225, 29, 72, 0.3);
+            color: white;
+            font-weight: 700;
+            padding: 14px 32px;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            border: 2px solid rgba(225, 29, 72, 0.6);
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 15px rgba(225, 29, 72, 0.2);
+        }
+        
+        .btn-primary:hover {
+            background: rgba(225, 29, 72, 0.5);
+            border-color: rgba(225, 29, 72, 0.8);
+            box-shadow: 0 8px 30px rgba(225, 29, 72, 0.4);
+            backdrop-filter: blur(15px);
+        }
+        
+        .social-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(225, 29, 72, 0.15);
+            border: 1px solid rgba(225, 29, 72, 0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: #e11d48;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 15px rgba(225, 29, 72, 0.1);
+        }
+        
+        .social-icon:hover {
+            background: rgba(225, 29, 72, 0.5);
+            color: white;
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(225, 29, 72, 0.3);
+            border-color: rgba(225, 29, 72, 0.8);
+        }
+        
+        /* Vehicle Card Styles */
+        .vehicle-card {
+            background: rgba(30, 30, 30, 0.4);
+            border: 1.5px solid rgba(225, 29, 72, 0.3);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            backdrop-filter: blur(15px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2), inset 0 1px 1px rgba(255, 255, 255, 0.05);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        
+        .vehicle-card:hover {
+            border-color: rgba(225, 29, 72, 0.6);
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(225, 29, 72, 0.15), inset 0 1px 1px rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+        }
+        
+        .vehicle-image {
+            width: 100%;
+            height: 280px;
+            background: linear-gradient(135deg, rgba(225, 29, 72, 0.1), rgba(225, 29, 72, 0.05));
+            object-fit: cover;
+            border-bottom: 1px solid rgba(225, 29, 72, 0.2);
+            transition: transform 0.5s ease;
+        }
+        
+        .vehicle-card:hover .vehicle-image {
+            transform: scale(1.05);
+        }
+        
+        .vehicle-content {
+            padding: 1.5rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .vehicle-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #fff;
+        }
+        
+        .vehicle-year {
+            font-size: 0.9rem;
+            color: #e11d48;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+        
+        .vehicle-description {
+            color: #cbd5e1;
+            margin-bottom: 1rem;
+            flex: 1;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+        
+        .vehicle-specs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .spec-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            color: #cbd5e1;
+        }
+        
+        .spec-item i {
+            color: #e11d48;
+        }
+        
+        .vehicle-actions {
+            display: flex;
+            gap: 0.75rem;
+        }
+        
+        .vehicle-actions a {
+            flex: 1;
+            padding: 0.75rem;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .action-primary {
+            background: rgba(225, 29, 72, 0.3);
+            border: 1px solid rgba(225, 29, 72, 0.6);
+            color: white;
+        }
+        
+        .action-primary:hover {
+            background: rgba(225, 29, 72, 0.5);
+            border-color: rgba(225, 29, 72, 0.8);
+        }
+        
+        footer a {
+            color: #cbd5e1;
+            transition: color 0.3s ease;
+        }
+        
+        footer a:hover {
+            color: #e11d48;
+        }
+        
+        .page-header {
+            background: linear-gradient(135deg, rgba(225, 29, 72, 0.1), rgba(10, 10, 10, 0.5));
+            border-bottom: 2px solid rgba(225, 29, 72, 0.2);
+            padding: 2rem 0;
+            margin-top: 5rem;
+            margin-bottom: 3rem;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+        
+        .empty-state i {
+            font-size: 4rem;
+            color: #e11d48;
+            margin-bottom: 1rem;
+        }
+        
+        .empty-state p {
+            color: #cbd5e1;
+            font-size: 1.1rem;
+        }
+        
+        @media (max-width: 768px) {
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .vehicle-image {
+                height: 220px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVIGATION BAR -->
+    <nav class="fixed top-0 w-full z-50 glass-nav">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Logo -->
+            <div class="flex items-center gap-3">
+                <div class="w-12 h-12 bg-red-600 rounded flex items-center justify-center">
+                    <img alt="Denfri Motors" src="{% static 'images/denfri logo.png' %}" class="w-10 h-10 object-contain"/>
+                </div>
+                <div class="flex flex-col leading-tight">
+                    <span class="text-lg font-800 tracking-tight text-white">DENFRI<span class="text-red-600">MOTORS</span></span>
+                    <span class="text-xs text-gray-400 font-bold">Premium Vehicle Importers</span>
+                </div>
+            </div>
+            
+            <!-- Menu -->
+            <div class="hidden md:flex items-center gap-8 text-sm font-semibold uppercase tracking-wider">
+                <a class="hover:text-red-600 transition-colors text-white" href="{% url 'index_page' %}">Home</a>
+                <a class="hover:text-red-600 transition-colors text-white" href="{% url 'stock_list' %}">Stock</a>
+                <a class="hover:text-red-600 transition-colors text-white" href="{% url 'import_guide' %}">Import Guide</a>
+                <a class="hover:text-red-600 transition-colors text-white" href="{% url 'calculator_page' %}" target="_blank">Calculator</a>
+            </div>
+            
+            <!-- CTA Button -->
+            <a href="{% url 'index_page' %}" class="btn-primary hidden sm:block">Back</a>
+        </div>
+    </nav>
+
+    <!-- PAGE HEADER -->
+    <div class="page-header">
+        <div class="max-w-7xl mx-auto px-6">
+            <h1 class="text-4xl sm:text-5xl font-900 text-white mb-3">Our Vehicle Stock</h1>
+            <p class="text-gray-300 text-lg">Explore our complete collection of premium vehicles available for import</p>
+        </div>
+    </div>
+
+    <!-- VEHICLES GRID SECTION -->
+    <section class="bg-black py-12 px-6">
+        <div class="max-w-7xl mx-auto">
+            {% if vehicles %}
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {% for vehicle in vehicles %}
+                        <div class="vehicle-card">
+                            <div class="relative overflow-hidden h-64">
+                                {% if vehicle.images.all.0 %}
+                                    <img src="{{ vehicle.images.all.0.image.url }}" alt="{{ vehicle.model }}" class="vehicle-image w-full h-full object-cover"/>
+                                {% else %}
+                                    <div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-gray-800 to-gray-900">
+                                        <i class="fas fa-car text-gray-600 text-6xl"></i>
+                                    </div>
+                                {% endif %}
+                            </div>
+                            <div class="vehicle-content">
+                                <h3 class="vehicle-title">{{ vehicle.model }}</h3>
+                                <p class="vehicle-year">{{ vehicle.year }}</p>
+                                <p class="vehicle-description">{{ vehicle.description|truncatewords:25 }}</p>
+                                
+                                <div class="vehicle-specs">
+                                    {% if vehicle.year %}
+                                        <div class="spec-item">
+                                            <i class="fas fa-calendar"></i>
+                                            <span>{{ vehicle.year }}</span>
+                                        </div>
+                                    {% endif %}
+                                    <div class="spec-item">
+                                        <i class="fas fa-check-circle"></i>
+                                        <span>Premium Quality</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="vehicle-actions">
+                                    <a href="{% url 'vehicle_detail' vehicle.id %}" class="action-primary">View Details</a>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="empty-state">
+                    <i class="fas fa-inbox"></i>
+                    <h2 class="text-2xl font-700 text-white mb-2">No Vehicles Available</h2>
+                    <p>Our stock is currently empty. Please check back soon for new premium vehicles!</p>
+                    <a href="{% url 'index_page' %}" class="btn-primary inline-block mt-6">Back to Home</a>
+                </div>
+            {% endif %}
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-black border-t border-gray-800 py-16 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <!-- Company Info -->
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 bg-red-600 rounded flex items-center justify-center">
+                            <img alt="Denfri Motors" src="{% static 'images/denfri logo.png' %}" class="w-8 h-8 object-contain"/>
+                        </div>
+                        <span class="font-800 text-white">DENFRI<span class="text-red-600">MOTORS</span></span>
+                    </div>
+                    <p class="text-gray-400 mb-6">Honest deals. Quality wheels. Your trusted partner in importing premium vehicles from Japan.</p>
+                    
+                    <!-- Social Icons -->
+                    <div class="flex gap-3">
+                        <a href="https://instagram.com" target="_blank" class="social-icon" title="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://wa.me" target="_blank" class="social-icon" title="WhatsApp">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                        <a href="https://tiktok.com" target="_blank" class="social-icon" title="TikTok">
+                            <i class="fab fa-tiktok"></i>
+                        </a>
+                        <a href="mailto:info@denfrimotors.co.ke" class="social-icon" title="Email">
+                            <i class="fas fa-envelope"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="font-700 text-white mb-6 text-lg">Quick Links</h3>
+                    <ul class="space-y-3">
+                        <li><a href="{% url 'index_page' %}">Home</a></li>
+                        <li><a href="{% url 'stock_list' %}">Vehicle Stock</a></li>
+                        <li><a href="{% url 'import_guide' %}">Import Guide</a></li>
+                        <li><a href="{% url 'calculator_page' %}">Cost Calculator</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Services -->
+                <div>
+                    <h3 class="font-700 text-white mb-6 text-lg">Services</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#">Vehicle Import</a></li>
+                        <li><a href="#">Customs Clearance</a></li>
+                        <li><a href="#">NTSA Registration</a></li>
+                        <li><a href="#">Inspection Services</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Contact -->
+                <div>
+                    <h3 class="font-700 text-white mb-6 text-lg">Contact Us</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-phone text-red-600"></i>
+                            <a href="tel:+254700914467">+254 700 914 467</a>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-envelope text-red-600"></i>
+                            <a href="mailto:denfrimotors@gmail.com">denfrimotors@gmail.com</a>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-map-marker-alt text-red-600 mt-1"></i>
+                            <span>Nairobi, Kenya</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Divider -->
+            <div class="border-t border-gray-800 pt-8">
+                <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                    <p class="text-gray-500 text-sm">© 2026 Denfri Motors. All rights reserved.</p>
+                    <div class="flex gap-6">
+                        <a href="#" class="text-gray-500 hover:text-red-600 transition-colors text-sm">Privacy Policy</a>
+                        <a href="#" class="text-gray-500 hover:text-red-600 transition-colors text-sm">Terms of Service</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,858 @@
+{% load static %}
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Import Guide | Denfri Motors - Premium Vehicle Importers</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+    <style type="text/tailwindcss">
+        :root {
+            --primary-color: #e11d48;
+            --denfri-black: #0a0a0a;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Manrope', sans-serif;
+            scroll-behavior: smooth;
+            background: #0a0a0a;
+            color: #f1f5f9;
+        }
+        
+        .glass-nav {
+            background: rgba(10, 10, 10, 0.6);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(225, 29, 72, 0.2);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(to bottom, rgba(10, 10, 10, 0.05), rgba(10, 10, 10, 0.15));
+        }
+        
+        .btn-primary {
+            background: rgba(225, 29, 72, 0.3);
+            color: white;
+            font-weight: 700;
+            padding: 14px 32px;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            border: 2px solid rgba(225, 29, 72, 0.6);
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 15px rgba(225, 29, 72, 0.2);
+        }
+        
+        .btn-primary:hover {
+            background: rgba(225, 29, 72, 0.5);
+            border-color: rgba(225, 29, 72, 0.8);
+            box-shadow: 0 8px 30px rgba(225, 29, 72, 0.4);
+            backdrop-filter: blur(15px);
+        }
+        
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-weight: 700;
+            padding: 14px 32px;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 15px rgba(255, 255, 255, 0.1);
+        }
+        
+        .btn-secondary:hover {
+            border-color: rgba(225, 29, 72, 0.8);
+            color: white;
+            background: rgba(225, 29, 72, 0.2);
+            backdrop-filter: blur(15px);
+            box-shadow: 0 8px 30px rgba(225, 29, 72, 0.2);
+        }
+        
+        .glass-container {
+            background: rgba(10, 10, 10, 0.12);
+            backdrop-filter: blur(25px) saturate(150%);
+            border: 2px solid rgba(255, 255, 255, 0.25);
+            border-radius: 16px;
+            padding: 2.5rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25), 
+                        inset 0 1px 2px rgba(255, 255, 255, 0.3), 
+                        inset 0 -1px 2px rgba(0, 0, 0, 0.3),
+                        0 0 40px rgba(225, 29, 72, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .glass-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: 14px;
+            padding: 2px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.05), rgba(225, 29, 72, 0.15));
+            pointer-events: none;
+            -webkit-mask: linear-gradient(#fff 0%, #fff calc(100% - 2px), transparent calc(100% - 2px));
+            mask: linear-gradient(#fff 0%, #fff calc(100% - 2px), transparent calc(100% - 2px));
+        }
+        
+        .glass-badge {
+            background: rgba(225, 29, 72, 0.2);
+            border: 1px solid rgba(225, 29, 72, 0.5);
+            backdrop-filter: blur(10px);
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1);
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 3rem;
+            letter-spacing: -0.02em;
+        }
+        
+        .section-title .highlight {
+            color: #e11d48;
+        }
+        
+        .social-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(225, 29, 72, 0.15);
+            border: 1px solid rgba(225, 29, 72, 0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: #e11d48;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 15px rgba(225, 29, 72, 0.1);
+        }
+        
+        .social-icon:hover {
+            background: rgba(225, 29, 72, 0.5);
+            color: white;
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(225, 29, 72, 0.3);
+            border-color: rgba(225, 29, 72, 0.8);
+        }
+        
+        /* Timeline Steps Styles */
+        .timeline-container {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .timeline-step {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            margin-bottom: 4rem;
+            position: relative;
+        }
+        
+        .timeline-step.reverse {
+            direction: rtl;
+        }
+        
+        .timeline-step.reverse > * {
+            direction: ltr;
+        }
+        
+        .step-image-wrapper {
+            position: relative;
+            overflow: hidden;
+            border-radius: 16px;
+        }
+        
+        .step-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 16px;
+            border: 2px solid rgba(225, 29, 72, 0.4);
+            background: linear-gradient(135deg, rgba(225, 29, 72, 0.1), rgba(225, 29, 72, 0.05));
+            box-shadow: 0 8px 32px rgba(225, 29, 72, 0.2), 
+                        inset 0 1px 2px rgba(255, 255, 255, 0.1);
+            transition: all 0.4s ease;
+        }
+        
+        .step-image:hover {
+            transform: scale(1.02);
+            box-shadow: 0 12px 40px rgba(225, 29, 72, 0.3),
+                        inset 0 1px 2px rgba(255, 255, 255, 0.2);
+        }
+        
+        .step-glass-content {
+            background: rgba(30, 30, 30, 0.5);
+            border: 1.5px solid rgba(225, 29, 72, 0.3);
+            border-radius: 16px;
+            padding: 2.5rem;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3),
+                        inset 0 1px 1px rgba(255, 255, 255, 0.1);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .step-glass-content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: 14px;
+            padding: 1.5px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(225, 29, 72, 0.1));
+            pointer-events: none;
+            -webkit-mask: linear-gradient(#fff 0%, #fff calc(100% - 1px), transparent calc(100% - 1px));
+            mask: linear-gradient(#fff 0%, #fff calc(100% - 1px), transparent calc(100% - 1px));
+        }
+        
+        .step-glass-content:hover {
+            border-color: rgba(225, 29, 72, 0.6);
+            box-shadow: 0 12px 40px rgba(225, 29, 72, 0.25),
+                        inset 0 1px 1px rgba(255, 255, 255, 0.15);
+        }
+        
+        .step-badge {
+            background: linear-gradient(135deg, #e11d48, #c41d42);
+            display: inline-block;
+            width: 70px;
+            height: 70px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 8px 24px rgba(225, 29, 72, 0.4);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .step-title {
+            font-size: 1.6rem;
+            font-weight: 800;
+            margin-bottom: 0.75rem;
+            color: #fff;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .step-subtitle {
+            font-size: 0.95rem;
+            color: #e11d48;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .step-description {
+            color: #cbd5e1;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .step-features {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .step-feature {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            font-size: 0.9rem;
+            color: #e2e8f0;
+        }
+        
+        .step-feature i {
+            color: #e11d48;
+            margin-top: 0.25rem;
+            flex-shrink: 0;
+            font-size: 1rem;
+        }
+        
+        /* Arrow Connector */
+        .step-arrow {
+            position: absolute;
+            right: 50%;
+            bottom: -3rem;
+            width: 2px;
+            height: 3rem;
+            background: linear-gradient(to bottom, #e11d48, transparent);
+            transform: translateX(50%);
+        }
+        
+        .step-arrow::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 6px solid transparent;
+            border-right: 6px solid transparent;
+            border-top: 8px solid #e11d48;
+        }
+        
+        .timeline-step:last-child .step-arrow {
+            display: none;
+        }
+        
+        @media (max-width: 768px) {
+            .timeline-step {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            
+            .timeline-step.reverse {
+                direction: ltr;
+            }
+            
+            .step-image {
+                height: 250px;
+            }
+            
+            .step-glass-content {
+                padding: 1.5rem;
+            }
+            
+            .step-title {
+                font-size: 1.3rem;
+            }
+            
+            .step-badge {
+                width: 60px;
+                height: 60px;
+                font-size: 2rem;
+            }
+        }
+        
+        /* Stats Boxes */
+        .stat-box {
+            background: rgba(225, 29, 72, 0.1);
+            border: 1.5px solid rgba(225, 29, 72, 0.3);
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+        
+        .stat-box:hover {
+            background: rgba(225, 29, 72, 0.15);
+            border-color: rgba(225, 29, 72, 0.6);
+            box-shadow: 0 12px 30px rgba(225, 29, 72, 0.2);
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #e11d48;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            font-size: 1rem;
+            color: #cbd5e1;
+            font-weight: 600;
+        }
+        
+        footer a {
+            color: #cbd5e1;
+            transition: color 0.3s ease;
+        }
+        
+        footer a:hover {
+            color: #e11d48;
+        }
+        
+        @media (max-width: 768px) {
+            .glass-container {
+                padding: 1.5rem;
+            }
+            
+            .step-content {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVIGATION BAR -->
+    <nav class="fixed top-0 w-full z-50 glass-nav">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Logo -->
+            <div class="flex items-center gap-3">
+                <div class="w-12 h-12 bg-red-600 rounded flex items-center justify-center">
+                    <img alt="Denfri Motors" src="{% static 'images/denfri logo.png' %}" class="w-10 h-10 object-contain"/>
+                </div>
+                <div class="flex flex-col leading-tight">
+                    <span class="text-lg font-800 tracking-tight text-white">DENFRI<span class="text-red-600">MOTORS</span></span>
+                    <span class="text-xs text-gray-400 font-bold">Premium Vehicle Importers</span>
+                </div>
+            </div>
+            
+            <!-- Menu -->
+            <div class="hidden md:flex items-center gap-8 text-sm font-semibold uppercase tracking-wider">
+                <a class="hover:text-red-600 transition-colors text-white" href="{% url 'index_page' %}">Home</a>
+                <a class="hover:text-red-600 transition-colors text-white" href="#steps">Import Guide</a>
+                <a class="hover:text-red-600 transition-colors text-white" href="{% url 'calculator_page' %}" target="_blank">Calculator</a>
+            </div>
+            
+            <!-- CTA Button -->
+            <button class="btn-primary hidden sm:block">Start Import</button>
+            <button class="btn-primary sm:hidden px-4 py-2 text-sm">Import</button>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20 pb-20 px-6">
+        <div class="absolute inset-0 z-0">
+            <div class="w-full h-full bg-gradient-to-b from-red-950 via-black to-black"></div>
+            <div class="absolute inset-0 hero-gradient"></div>
+        </div>
+
+        <div class="relative z-10 max-w-5xl mx-auto text-center">
+            <div class="glass-badge inline-block mb-4 px-4 py-2 rounded-full border text-red-400 text-sm font-bold">
+                📋 Complete Import Process
+            </div>
+            
+            <div class="glass-container">
+                <h1 class="text-5xl sm:text-6xl md:text-7xl font-900 leading-tight mb-6 tracking-tighter text-white drop-shadow-2xl">
+                    Your Journey from
+                    <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-400 via-red-500 to-red-600 font-black drop-shadow-xl">Japan to Kenya</span>
+                </h1>
+                
+                <p class="text-lg sm:text-xl text-gray-100 mb-8 font-semibold drop-shadow-lg max-w-3xl mx-auto">
+                    A transparent, step-by-step guide to importing your dream vehicle. We handle everything from selection to delivery at your doorstep.
+                </p>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-8">
+                    <div class="stat-box">
+                        <div class="stat-number">8</div>
+                        <div class="stat-label">Simple Steps</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">4-6</div>
+                        <div class="stat-label">Weeks Timeline</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">100%</div>
+                        <div class="stat-label">Transparency</div>
+                    </div>
+                </div>
+                
+                <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                    <button class="btn-primary w-full sm:w-auto">Start Import Process</button>
+                    <button class="btn-secondary w-full sm:w-auto">Learn More</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STEPS SECTION -->
+    <section id="steps" class="bg-gradient-to-b from-black via-gray-900 to-black py-24 px-6">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="section-title mb-2">
+                Complete <span class="highlight">Import Roadmap</span>
+            </h2>
+            <p class="text-center text-gray-400 text-lg mb-16 max-w-3xl mx-auto">
+                Follow our proven 8-step process to successfully import your vehicle from Japan to Kenya
+            </p>
+
+            <!-- Timeline Steps -->
+            <div class="timeline-container">
+                
+                <!-- Step 1 -->
+                <div class="timeline-step relative">
+                    <div class="step-image-wrapper">
+                        <img src="/media/images/step-1-select.png" alt="Identifying & Selecting Your Vehicle" class="step-image" />
+                    </div>
+                    <div class="step-glass-content">
+                        <div class="step-badge">1</div>
+                        <h3 class="step-title">Identifying & Selecting Your Vehicle</h3>
+                        <p class="step-subtitle">Browse and choose from thousands of quality vehicles in Japan</p>
+                        <p class="step-description">
+                            Gain access to the best deals from Japanese auctions and verified dealers with expert guidance
+                        </p>
+                        <div class="step-features">
+                            <div class="step-feature">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Access to Japanese auctions and verified dealers</span>
+                            </div>
+                            <div class="step-feature">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Detailed vehicle inspection reports and history</span>
+                            </div>
+                            <div class="step-feature">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Expert guidance on selecting the right vehicle</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="step-arrow"></div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="timeline-step reverse relative">
+                    <div class="step-image-wrapper">
+                        <img src="/media/images/step-2-payment.png" alt="Payment & Purchase in Japan" class="step-image" />
+                    </div>
+                    <div class="step-glass-content">
+                        <div class="step-badge">2</div>
+                        <h3 class="step-title">Payment & Purchase in Japan</h3>
+                        <p class="step-subtitle">Secure payment processing with transparent pricing</p>
+                        <p class="step-description">
+                            Complete the purchase with multiple secure payment methods and transparent cost breakdown
+                        </p>
+                        <div class="step-features">
+                            <div class="step-feature">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Multiple secure payment methods available</span>
+                            </div>
+                            <div class="step-feature">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Clear breakdown of all costs and fees</span>
+                            </div>
+                            <div class="step-feature">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Official purchase documentation provided</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="step-arrow"></div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="timeline-step relative">
+                    <div class="step-image-wrapper">
+                        <img src="/media/images/step-3-inspection.png" alt="Professional Inspection" class="step-image" />
+                    </div>
+                    <div class="step-glass-content">
+                        <div class="step-badge">3</div>
+                        <h3 class="step-title">Professional Inspection</h3>
+                        <p class="step-subtitle">Comprehensive pre-shipment vehicle inspection in Japan</p>
+                        <p class="step-description">
+                            Our certified technicians perform thorough inspections with detailed documentation
+                        </p>
+                        <div class="step-features">
+                            <div class="step-feature">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Full mechanical and electrical inspection</span>
+                            </div>
+                            <div class="step-feature">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Body condition and paint quality assessment</span>
+                            </div>
+                            <div class="step-feature">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Detailed photo documentation provided</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="step-arrow"></div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="timeline-step reverse relative">
+                    <div class="step-image-wrapper">
+                        <img src="/media/images/step-4-shipping.png" alt="Shipping from Japan" class="step-image" />
+                    </div>
+                    <div class="step-glass-content">
+                        <div class="step-badge">4</div>
+                        <h3 class="step-title">Shipping from Japan</h3>
+                        <p class="step-subtitle">Reliable ocean freight to Mombasa Port</p>
+                        <p class="step-description">
+                            Your vehicle is securely loaded and tracked throughout the 4-6 week ocean journey
+                        </p>
+                        <div class="step-features">
+                            <div class="step-feature">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Secure container loading and documentation</span>
+                            </div>
+                            <div class="step-feature">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Real-time shipment tracking updates</span>
+                            </div>
+                            <div class="step-feature">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Full marine insurance coverage</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="step-arrow"></div>
+                </div>
+
+                <!-- Step 5 -->
+                <div class="timeline-step relative">
+                    <div class="step-image-wrapper">
+                        <img src="/media/images/step-5-manifest.png" alt="Manifest Submission" class="step-image" />
+                    </div>
+                    <div class="step-glass-content">
+                        <div class="step-badge">5</div>
+                        <h3 class="step-title">Manifest Submission</h3>
+                        <p class="step-subtitle">Official documentation upon arrival in Kenyan waters</p>
+                        <p class="step-description">
+                            We prepare all necessary documentation and notify relevant authorities
+                        </p>
+                        <div class="step-features">
+                            <div class="step-feature">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Bill of Lading and shipping manifest preparation</span>
+                            </div>
+                            <div class="step-feature">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Kenya Ports Authority notification</span>
+                            </div>
+                            <div class="step-feature">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Import declaration filing</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="step-arrow"></div>
+                </div>
+
+                <!-- Step 6 -->
+                <div class="timeline-step reverse relative">
+                    <div class="step-image-wrapper">
+                        <img src="/media/images/step-6-tax.png" alt="KRA Tax Payment" class="step-image" />
+                    </div>
+                    <div class="step-glass-content">
+                        <div class="step-badge">6</div>
+                        <h3 class="step-title">KRA Tax Payment</h3>
+                        <p class="step-subtitle">Import duty and tax settlement with Kenya Revenue Authority</p>
+                        <p class="step-description">
+                            Accurate duty calculation and complete tax processing with official KRA clearance
+                        </p>
+                        <div class="step-features">
+                            <div class="step-feature">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Accurate duty calculation based on vehicle value</span>
+                            </div>
+                            <div class="step-feature">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Import Declaration Form (IDF) processing</span>
+                            </div>
+                            <div class="step-feature">
+                                <i class="fas fa-check-circle"></i>
+                                <span>KRA receipt and clearance documents</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="step-arrow"></div>
+                </div>
+
+                <!-- Step 7 -->
+                <div class="timeline-step relative">
+                    <div class="step-image-wrapper">
+                        <img src="/media/images/step-7-ntsa.png" alt="NTSA Registration" class="step-image" />
+                    </div>
+                    <div class="step-glass-content">
+                        <div class="step-badge">7</div>
+                        <h3 class="step-title">NTSA Registration</h3>
+                        <p class="step-subtitle">Vehicle registration with National Transport and Safety Authority</p>
+                        <p class="step-description">
+                            Complete NTSA registration process and receive your official number plates
+                        </p>
+                        <div class="step-features">
+                            <div class="step-feature">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Registration application and documentation</span>
+                            </div>
+                            <div class="step-feature">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Number plate allocation and issuance</span>
+                            </div>
+                            <div class="step-feature">
+                                <i class="fas fa-check-circle"></i>
+                                <span>NTSA compliance certificate</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="step-arrow"></div>
+                </div>
+
+                <!-- Step 8 -->
+                <div class="timeline-step reverse">
+                    <div class="step-image-wrapper">
+                        <img src="/media/images/step-8-delivery.png" alt="Port Clearance & CFS Release" class="step-image" />
+                    </div>
+                    <div class="step-glass-content">
+                        <div class="step-badge">8</div>
+                        <h3 class="step-title">Port Clearance & CFS Release</h3>
+                        <p class="step-subtitle">Final clearance and vehicle delivery</p>
+                        <p class="step-description">
+                            Your vehicle is cleared from customs and delivered to your desired location
+                        </p>
+                        <div class="step-features">
+                            <div class="step-feature">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Customs verification and clearance</span>
+                            </div>
+                            <div class="step-feature">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Container Freight Station (CFS) documentation</span>
+                            </div>
+                            <div class="step-feature">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Vehicle handover and delivery to your location</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA SECTION -->
+    <section class="bg-gradient-to-r from-red-600 to-red-700 py-20 px-6">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-4xl sm:text-5xl font-900 mb-6 text-white">
+                Ready to Start Your Import Journey?
+            </h2>
+            <p class="text-xl text-red-100 mb-8 font-semibold">
+                Let our experienced team guide you through every step of the process
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <button class="btn-primary w-full sm:w-auto">Start Import Process</button>
+                <button class="btn-secondary w-full sm:w-auto">Contact Us</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-black border-t border-gray-800 py-16 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <!-- Company Info -->
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 bg-red-600 rounded flex items-center justify-center">
+                            <img alt="Denfri Motors" src="{% static 'images/denfri logo.png' %}" class="w-8 h-8 object-contain"/>
+                        </div>
+                        <span class="font-800 text-white">DENFRI<span class="text-red-600">MOTORS</span></span>
+                    </div>
+                    <p class="text-gray-400 mb-6">Honest deals. Quality wheels. Your trusted partner in importing premium vehicles from Japan.</p>
+                    
+                    <!-- Social Icons -->
+                    <div class="flex gap-3">
+                        <a href="https://instagram.com" target="_blank" class="social-icon" title="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://wa.me" target="_blank" class="social-icon" title="WhatsApp">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                        <a href="https://tiktok.com" target="_blank" class="social-icon" title="TikTok">
+                            <i class="fab fa-tiktok"></i>
+                        </a>
+                        <a href="mailto:info@denfrimotors.co.ke" class="social-icon" title="Email">
+                            <i class="fas fa-envelope"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="font-700 text-white mb-6 text-lg">Quick Links</h3>
+                    <ul class="space-y-3">
+                        <li><a href="{% url 'index_page' %}">Home</a></li>
+                        <li><a href="#steps">Import Guide</a></li>
+                        <li><a href="{% url 'calculator_page' %}">Cost Calculator</a></li>
+                        <li><a href="#about">About Us</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Services -->
+                <div>
+                    <h3 class="font-700 text-white mb-6 text-lg">Services</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#">Vehicle Import</a></li>
+                        <li><a href="#">Customs Clearance</a></li>
+                        <li><a href="#">NTSA Registration</a></li>
+                        <li><a href="#">Inspection Services</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Contact -->
+                <div>
+                    <h3 class="font-700 text-white mb-6 text-lg">Contact Us</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-phone text-red-600"></i>
+                            <a href="tel:+254700914467">+254 700 914 467</a>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-envelope text-red-600"></i>
+                            <a href="mailto:denfrimotors@gmail.com">denfrimotors@gmail.com</a>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-map-marker-alt text-red-600 mt-1"></i>
+                            <span>Nairobi, Kenya</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Divider -->
+            <div class="border-t border-gray-800 pt-8">
+                <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                    <p class="text-gray-500 text-sm">© 2026 Denfri Motors. All rights reserved.</p>
+                    <div class="flex gap-6">
+                        <a href="#" class="text-gray-500 hover:text-red-600 transition-colors text-sm">Privacy Policy</a>
+                        <a href="#" class="text-gray-500 hover:text-red-600 transition-colors text-sm">Terms of Service</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

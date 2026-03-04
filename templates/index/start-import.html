@@ -1,0 +1,699 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Import Your Dream Car | Denfri Motors</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html, body {
+            height: 100%;
+            width: 100%;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        /* Hero Background */
+        .bg-hero {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            /* use provided RR Velar image for background */
+            background-image: url('{% static "images/rrvelar (1).png" %}');
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+            opacity: 0.3;
+            z-index: 0;
+            pointer-events: none;
+        }
+        
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background: rgba(20, 20, 40, 0.6);
+            backdrop-filter: blur(15px);
+            border-bottom: 2px solid rgba(255, 51, 51, 0.3);
+            padding: 15px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .navbar a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: white;
+            font-weight: 700;
+            font-size: 16px;
+        }
+        
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #ff3333, #cc0000);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            color: white;
+        }
+        
+        /* Main Container */
+        .container {
+            position: relative;
+            z-index: 10;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 100px 20px 40px;
+        }
+        
+        .card {
+            /* glassmorphic container */
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 50px;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.37);
+            animation: slideUp 0.5s ease;
+            color: #fff;
+        }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .card-title {
+            font-size: 28px;
+            font-weight: 900;
+            color: #1a1a2e;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #ff3333, #ff6b6b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .card-subtitle {
+            font-size: 13px;
+            color: rgba(255,255,255,0.8);
+            font-weight: 500;
+            margin-bottom: 30px;
+        }
+        
+        .step-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #ff3333, #ff6b6b);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .tab-nav {
+            display: flex;
+            gap: 0;
+            border-bottom: 2px solid rgba(255,255,255,0.2);
+            margin-bottom: 25px;
+        }
+        
+        .tab-btn {
+            flex: 1;
+            padding: 15px;
+            background: none;
+            border: none;
+            color: rgba(255,255,255,0.7);
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .tab-btn.active {
+            color: #ff3333;
+            border-bottom-color: #ff3333;
+            margin-bottom: -2px;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+            animation: slideUp 0.3s ease;
+        }
+        
+        .form-group {
+            margin-bottom: 18px;
+        }
+        
+        .form-label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .form-input, .form-select {
+            width: 100%;
+            padding: 12px 14px;
+            border: 2px solid rgba(255,255,255,0.4);
+            border-radius: 8px;
+            font-size: 13px;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s ease;
+            background: rgba(255,255,255,0.1);
+            color: #fff;
+        }
+        
+        .form-input:focus, .form-select:focus {
+            outline: none;
+            border-color: #ff3333;
+            box-shadow: 0 0 0 3px rgba(255, 51, 51, 0.2);
+            background: rgba(255,255,255,0.2);
+        }
+        
+        .form-input::placeholder {
+            color: rgba(255,255,255,0.7);
+        }
+        
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 25px 0;
+            gap: 12px;
+            color: #999;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .divider::before, .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: #e0e0e0;
+        }
+        
+        .social-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .btn-social {
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 18px;
+            color: #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .btn-social:hover {
+            border-color: #ff3333;
+            color: #ff3333;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px rgba(255, 51, 51, 0.15);
+        }
+        
+        .btn-primary {
+            width: 100%;
+            padding: 14px;
+            background: rgba(255, 51, 51, 0.8);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease, box-shadow 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+            margin-top: 15px;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+            background: rgba(255, 51, 51, 1);
+        }
+        
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+        
+        .toggle-link {
+            text-align: center;
+            font-size: 12px;
+            color: rgba(255,255,255,0.7);
+            margin-top: 12px;
+        }
+        
+        .toggle-link button {
+            background: none;
+            border: none;
+            color: #ff3333;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            font-size: 12px;
+        }
+        
+        .step-content {
+            display: none;
+        }
+        
+        .step-content.active {
+            display: block;
+        }
+        
+        .checkbox-group {
+            margin-top: 15px;
+        }
+        
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 0;
+            font-size: 13px;
+        }
+        
+        .checkbox-item input {
+            width: 16px;
+            height: 16px;
+            accent-color: #ff3333;
+            cursor: pointer;
+        }
+        
+        .checkbox-item label {
+            cursor: pointer;
+            color: #333;
+        }
+        
+        .success-box {
+            background: rgba(34, 197, 94, 0.1);
+            border: 2px solid rgba(34, 197, 94, 0.6);
+            border-radius: 8px;
+            padding: 12px;
+            margin: 20px 0;
+            color: #22c55e;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .info-box {
+            background: rgba(59, 130, 246, 0.1);
+            border: 2px solid #3b82f6;
+            border-radius: 8px;
+            padding: 12px;
+            margin: 20px 0;
+            color: #3b82f6;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .warning-box {
+            background: rgba(255, 0, 0, 0.1);
+            border: 2px solid rgba(255, 0, 0, 0.6);
+            border-radius: 8px;
+            padding: 12px;
+            margin: 20px 0;
+            color: #ff4444;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .hidden-txt {
+            display: none;
+        }
+        
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 12px 20px;
+            }
+            
+            .container {
+                padding: 80px 15px 30px;
+            }
+            
+            .card {
+                padding: 30px 20px;
+                border-radius: 16px;
+            }
+            
+            .card-title {
+                font-size: 22px;
+            }
+            
+            .social-buttons {
+                grid-template-columns: 1fr;
+            }
+            
+            .tab-btn {
+                font-size: 11px;
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Background -->
+    <div class="bg-hero"></div>
+    
+    <!-- Navbar -->
+    <div class="navbar">
+        <a href="{% url 'index_page' %}">
+            <div class="logo-icon">D</div>
+            <span>DENFRI MOTORS</span>
+        </a>
+    </div>
+    
+    <!-- Main Container -->
+    <div class="container">
+        <div class="card">
+            <!-- Messages -->
+            {% if messages %}
+                {% for message in messages %}
+                <div class="{% if message.tags == 'error' %}warning-box{% else %}success-box{% endif %}">
+                    <i class="fas fa-{% if message.tags == 'error' %}exclamation-circle{% else %}check-circle{% endif %}"></i>
+                    {{ message }}
+                </div>
+                {% endfor %}
+            {% endif %}
+            
+            <!-- STEP 1: Authentication -->
+            <div class="step-content active" id="step-1">
+                <div class="step-badge">STEP 1 OF 3</div>
+                <h1 class="card-title">Find Your Car</h1>
+                <p class="card-subtitle">Join thousands of happy customers importing from Japan</p>
+                
+                <!-- Tab Navigation -->
+                <div class="tab-nav">
+                    <button class="tab-btn active" onclick="switchTab(event, 'register')">Register</button>
+                    <button class="tab-btn" onclick="switchTab(event, 'login')">Login</button>
+                </div>
+                
+                <!-- REGISTER TAB -->
+                <div id="register" class="tab-content active">
+                    <form method="post">
+                        {% csrf_token %}
+                        <input type="hidden" name="action" value="register">
+                        
+                        <div class="form-group">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" name="first_name" placeholder="Your name" class="form-input" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Email Address</label>
+                            <input type="email" name="email" placeholder="your@email.com" class="form-input" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Username</label>
+                            <input type="text" name="username" placeholder="Choose a username" class="form-input" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Password</label>
+                            <input type="password" name="password" placeholder="••••••••" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Confirm Password</label>
+                            <input type="password" name="password_confirm" placeholder="••••••••" class="form-input" required>
+                        </div>
+                        
+                        <button type="submit" class="btn-primary">
+                            <i class="fas fa-user-plus"></i> Create Account & Continue
+                        </button>
+                    </form>
+                    
+                    <div class="divider">or</div>
+                    
+                    <p style="font-size: 11px; color: #999; margin-bottom: 8px; text-align: center;">Sign up with your social account</p>
+                    
+                    <div class="social-buttons">
+                        <a href="https://mail.google.com" target="_blank" class="btn-social" title="Sign up with Gmail">
+                            <i class="fab fa-google"></i>
+                        </a>
+                        <a href="https://appleid.apple.com" target="_blank" class="btn-social" title="Sign up with Apple">
+                            <i class="fab fa-apple"></i>
+                        </a>
+                        <a href="https://www.facebook.com/login" target="_blank" class="btn-social" title="Sign up with Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                    </div>
+                    
+                    <div class="toggle-link">
+                        Already have an account? <button type="button" onclick="switchTab(null, 'login')">Login here</button>
+                    </div>
+                </div>
+                
+                <!-- LOGIN TAB -->
+                <div id="login" class="tab-content">
+                    <form method="post">
+                        {% csrf_token %}
+                        <input type="hidden" name="action" value="login">
+                        
+                        <div class="form-group">
+                            <label class="form-label">Email Address</label>
+                            <input type="email" name="email" placeholder="your@email.com" class="form-input" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Password</label>
+                            <input type="password" name="password" placeholder="••••••••" class="form-input" required>
+                        </div>
+                        
+                        <button type="submit" class="btn-primary">
+                            <i class="fas fa-sign-in-alt"></i> Login & Continue
+                        </button>
+                    </form>
+                    
+                    <div class="divider">or</div>
+                    
+                    <p style="font-size: 11px; color: #999; margin-bottom: 8px; text-align: center;">Login with your social account</p>
+                    
+                    <div class="social-buttons">
+                        <a href="https://mail.google.com" target="_blank" class="btn-social" title="Login with Gmail">
+                            <i class="fab fa-google"></i>
+                        </a>
+                        <a href="https://appleid.apple.com" target="_blank" class="btn-social" title="Login with Apple">
+                            <i class="fab fa-apple"></i>
+                        </a>
+                        <a href="https://www.facebook.com/login" target="_blank" class="btn-social" title="Login with Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                    </div>
+                    
+                    <div class="toggle-link">
+                        New here? <button type="button" onclick="switchTab(null, 'register')">Create account</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- STEP 2: Preferences -->
+            <div class="step-content" id="step-2">
+                <div class="step-badge">STEP 2 OF 3</div>
+                <h1 class="card-title">Your Preferences</h1>
+                <p class="card-subtitle">Tell us what you're looking for</p>
+                
+                {% if user.is_authenticated %}
+                <form method="post" id="prefForm">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="submit_request">
+                    
+                    <div class="form-group">
+                        <label class="form-label">Vehicle Type</label>
+                        <select name="vehicle_type" class="form-select" required>
+                            <option value="">Select vehicle type...</option>
+                            <option value="SUV">SUV</option>
+                            <option value="Sedan">Sedan</option>
+                            <option value="Hatchback">Hatchback</option>
+                            <option value="Truck">Truck</option>
+                            <option value="Van">Van</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Make (Brand)</label>
+                        <input type="text" name="make" placeholder="e.g., Toyota, Honda" class="form-input" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Model</label>
+                        <input type="text" name="model" placeholder="e.g., Harrier, Civic" class="form-input" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Budget (KES)</label>
+                        <input type="number" name="budget_kes" placeholder="5,000,000" class="form-input" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Preferred Year</label>
+                        <input type="number" name="min_year" placeholder="2015" min="2000" max="2025" class="form-input" required>
+                    </div>
+                    
+                    <div class="hidden-txt">
+                        <input type="text" name="full_name" value="{{ user.first_name }}">
+                        <input type="text" name="phone" value="">
+                        <select name="location"><option value="Nairobi" selected>Nairobi</option></select>
+                        <input type="number" name="max_year" value="2025">
+                        <select name="fuel_type"><option value="">Any</option></select>
+                        <textarea name="notes"></textarea>
+                    </div>
+                    
+                    <button type="button" class="btn-primary" onclick="nextStep(3)">
+                        <i class="fas fa-arrow-right"></i> Next Step
+                    </button>
+                </form>
+                {% else %}
+                <div class="warning-box">
+                    <i class="fas fa-lock"></i> Please login first to continue
+                </div>
+                {% endif %}
+            </div>
+            
+            <!-- STEP 3: Contact -->
+            <div class="step-content" id="step-3">
+                <div class="step-badge">STEP 3 OF 3</div>
+                <h1 class="card-title">How to Reach You?</h1>
+                <p class="card-subtitle">Choose your preferred contact method</p>
+                
+                <form method="post">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="submit_request">
+                    
+                    <div class="form-group">
+                        <label class="form-label">Phone Number</label>
+                        <input type="tel" name="phone" placeholder="+254700123456" class="form-input" required pattern="^(\+254|0)[0-9]{9}$">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Preferred Contact Method</label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="whatsapp" checked>
+                                <label for="whatsapp">📱 WhatsApp</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="phone" checked>
+                                <label for="phone">☎️ Phone Call</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="email">
+                                <label for="email">📧 Email</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Additional Notes (Optional)</label>
+                        <textarea name="notes" class="form-input" rows="3" placeholder="Color preference, special features..."></textarea>
+                    </div>
+                    
+                    <div class="hidden-txt">
+                        <input type="text" name="full_name" value="{{ user.first_name }}">
+                        <input type="text" name="make" value="" id="hideMake">
+                        <input type="text" name="model" value="" id="hideModel">
+                        <input type="number" name="budget_kes" value="0" id="hideBudget">
+                        <input type="number" name="min_year" value="2015" id="hideYear">
+                        <input type="number" name="max_year" value="2025">
+                        <select name="vehicle_type" id="hideVehicle"><option value="">Select</option></select>
+                        <select name="location"><option value="Nairobi" selected>Nairobi</option></select>
+                        <select name="fuel_type"><option value="">Any</option></select>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary">
+                        <i class="fas fa-check"></i> Submit Request
+                    </button>
+                </form>
+                
+                <div class="success-box" style="margin-top: 20px;">
+                    <i class="fas fa-check-circle"></i> Our team will contact you within 24 hours!
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function switchTab(event, tabName) {
+            if (event) event.preventDefault();
+            
+            const tabs = document.querySelectorAll('.tab-content');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            document.getElementById(tabName).classList.add('active');
+            
+            const btns = document.querySelectorAll('.tab-btn');
+            btns.forEach(btn => btn.classList.remove('active'));
+            if (event) event.target.classList.add('active');
+            else document.querySelector(`[onclick*="${tabName}"]`).classList.add('active');
+        }
+        
+        function nextStep(stepNum) {
+            const steps = document.querySelectorAll('.step-content');
+            steps.forEach(step => step.classList.remove('active'));
+            document.getElementById('step-' + stepNum).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        function prevStep(stepNum) {
+            nextStep(stepNum);
+        }
+    </script>
+</body>
+</html>

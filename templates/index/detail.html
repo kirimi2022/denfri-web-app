@@ -1,0 +1,122 @@
+{% load static %}
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ vehicle.name }} — Denfri Motors</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-background-dark text-slate-100 font-display">
+<nav class="fixed top-0 w-full z-50 glass-nav">
+  <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="w-12 h-12 bg-primary rounded flex items-center justify-center">
+        <img alt="Denfri Motors" src="{% static 'images/denfri logo.png' %}" class="w-10 h-10 md:w-12 md:h-12 object-contain"/>
+      </div>
+      <div class="flex flex-col leading-tight">
+        <span class="text-xl font-800 tracking-tighter text-white uppercase">DENFRI<span class="text-primary">MOTORS</span></span>
+      </div>
+    </div>
+    <div class="flex items-center gap-4">
+      <a href="/" class="text-white hover:text-primary">Home</a>
+    </div>
+  </div>
+</nav>
+
+<main class="pt-28 max-w-7xl mx-auto px-6 pb-24">
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+    <div class="lg:col-span-2">
+      <div class="bg-slate-900 rounded-lg overflow-hidden shadow-lg">
+        <img id="main-image" src="{{ vehicle.image.url }}" alt="{{ vehicle.name }}" class="w-full h-96 object-cover">
+        <div class="p-4 bg-slate-900 flex items-center gap-3 overflow-x-auto">
+          {% if images %}
+            {% for img in images %}
+              <button class="shrink-0 border rounded overflow-hidden" onclick="document.getElementById('main-image').src='{{ img.image.url }}'">
+                <img src="{{ img.image.url }}" class="w-28 h-20 object-cover" alt="{{ vehicle.name }} image {{ forloop.counter }}">
+              </button>
+            {% endfor %}
+          {% endif %}
+        </div>
+      </div>
+      <div class="mt-6 bg-slate-900 rounded-lg p-6 shadow-lg">
+        <h1 class="text-2xl font-bold">{{ vehicle.name }}</h1>
+        <p class="text-slate-400 mt-2">{{ vehicle.body_type }} • {{ vehicle.engine_capacity }}cc • {{ vehicle.transmission }}</p>
+        <div class="mt-4 text-primary text-3xl font-800">KSh {{ vehicle.price }}</div>
+        <div class="mt-6 grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div class="bg-slate-800 p-4 rounded">
+            <div class="text-slate-400 text-sm">Mileage</div>
+            <div class="font-bold">{{ vehicle.mileage }} Km</div>
+          </div>
+          <div class="bg-slate-800 p-4 rounded">
+            <div class="text-slate-400 text-sm">Fuel</div>
+            <div class="font-bold">{{ vehicle.fuel_type }}</div>
+          </div>
+          <div class="bg-slate-800 p-4 rounded">
+            <div class="text-slate-400 text-sm">Color</div>
+            <div class="font-bold">{{ vehicle.color }}</div>
+          </div>
+          <div class="bg-slate-800 p-4 rounded">
+            <div class="text-slate-400 text-sm">Engine</div>
+            <div class="font-bold">{{ vehicle.engine_capacity }} cc</div>
+          </div>
+        </div>
+
+        <div class="mt-6">
+          <h3 class="text-lg font-bold mb-3">Key Features</h3>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+            <div class="bg-slate-800 p-3 rounded text-sm">
+              Sunroof: <span class="font-bold">{{ vehicle.sunroof|yesno:"Yes,No" }}</span>
+            </div>
+            <div class="bg-slate-800 p-3 rounded text-sm">Power Seats: <span class="font-bold">{{ vehicle.power_seats|yesno:"Yes,No" }}</span></div>
+            <div class="bg-slate-800 p-3 rounded text-sm">Heated Seats: <span class="font-bold">{{ vehicle.heated_seats|yesno:"Yes,No" }}</span></div>
+            <div class="bg-slate-800 p-3 rounded text-sm">Cooled Seats: <span class="font-bold">{{ vehicle.cooled_seats|yesno:"Yes,No" }}</span></div>
+            <div class="bg-slate-800 p-3 rounded text-sm">Parking Sensors: <span class="font-bold">{{ vehicle.parking_sensors|yesno:"Yes,No" }}</span></div>
+            <div class="bg-slate-800 p-3 rounded text-sm">Rear Camera: <span class="font-bold">{{ vehicle.rearview_camera|yesno:"Yes,No" }}</span></div>
+            <div class="bg-slate-800 p-3 rounded text-sm">Cruise Control: <span class="font-bold">{{ vehicle.cruise_control|yesno:"Yes,No" }}</span></div>
+            <div class="bg-slate-800 p-3 rounded text-sm">Lane Warning: <span class="font-bold">{{ vehicle.lane_departure_warning|yesno:"Yes,No" }}</span></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <aside class="lg:col-span-1">
+      <div class="bg-slate-900 rounded-lg p-6 shadow-lg sticky top-28">
+        <div class="flex items-center justify-between">
+          <div>
+            <div class="text-slate-400 text-sm">Contact Dealer</div>
+            <div class="font-bold text-lg">Denfri Motors</div>
+          </div>
+        </div>
+
+        <div class="mt-6 space-y-3">
+          <a href="mailto:denfrimotors@gmail.com" class="w-full flex items-center gap-3 justify-center bg-primary text-white py-3 px-4 rounded font-bold hover:opacity-95">
+            <img src="{% static 'icons/gmail.png' %}" alt="Email" class="w-5 h-5 object-contain">
+            <span>Email Seller</span>
+          </a>
+          <a href="https://wa.me/254700914467?text=I'm%20interested%20in%20{{ vehicle.name|urlencode }}" target="_blank" class="w-full flex items-center gap-3 justify-center bg-green-600 text-white py-3 px-4 rounded font-bold hover:opacity-95">
+            <img src="{% static 'icons/whatsapp.png' %}" alt="WhatsApp" class="w-5 h-5 object-contain">
+            <span>WhatsApp</span>
+          </a>
+          <a href="https://www.tiktok.com/@denfri_motors" target="_blank" class="w-full flex items-center gap-3 justify-center bg-black text-white py-3 px-4 rounded font-bold hover:opacity-95">
+            <img src="{% static 'icons/tiktok.png' %}" alt="TikTok" class="w-5 h-5 object-contain">
+            <span>TikTok</span>
+          </a>
+          <a href="https://instagram.com/denfri_motors" target="_blank" class="w-full flex items-center gap-3 justify-center bg-pink-600 text-white py-3 px-4 rounded font-bold hover:opacity-95">
+            <img src="{% static 'icons/instagram.png' %}" alt="Instagram" class="w-5 h-5 object-contain">
+            <span>Instagram</span>
+          </a>
+        </div>
+
+        <div class="mt-6 border-t border-slate-800 pt-4 text-sm text-slate-400">
+          <div>Reference ID: <span class="font-bold">{{ vehicle.pk }}</span></div>
+          <div class="mt-2">Posted: <span class="font-bold">{{ vehicle.id }}</span></div>
+        </div>
+      </div>
+    </aside>
+  </div>
+</main>
+
+</body>
+</html>

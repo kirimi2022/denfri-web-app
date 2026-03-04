@@ -1,0 +1,31 @@
+{% load static %}
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Duty Calculator — Denfri Motors</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>html,body,#calc-frame{height:100%;}</style>
+</head>
+<body class="bg-background-dark text-white">
+<nav class="fixed top-0 w-full z-50 glass-nav">
+  <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="w-12 h-12 bg-primary rounded flex items-center justify-center">
+        <img alt="Denfri Motors" src="{% static 'images/denfri logo.png' %}" class="w-10 h-10 object-contain"/>
+      </div>
+      <div class="flex flex-col leading-tight">
+        <span class="text-xl font-800 tracking-tighter text-white uppercase">DENFRI<span class="text-primary">MOTORS</span></span>
+      </div>
+    </div>
+    <div class="flex items-center gap-4">
+      <a href="/" class="text-white hover:text-primary">Home</a>
+    </div>
+  </div>
+</nav>
+
+<iframe id="calc-frame" src="http://localhost:8501" title="Denfri Motors Duty Calculator" class="w-full h-screen border-0 mt-20" allowfullscreen></iframe>
+
+</body>
+</html>
