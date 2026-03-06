@@ -303,35 +303,48 @@
             font-size: 1rem;
         }
         
-        /* Arrow Connector */
-        .step-arrow {
+        /* Step tag overlay on images */
+        .step-tag {
             position: absolute;
-            right: 50%;
-            bottom: -3rem;
-            width: 2px;
-            height: 3rem;
-            background: linear-gradient(to bottom, #e11d48, transparent);
-            transform: translateX(50%);
+            top: 0.75rem;
+            left: 0.75rem;
+            background: #ed1c24;
+            color: white;
+            font-weight: 600;
+            padding: 0.25rem 0.75rem;
+            border-radius: 0.375rem;
+            font-size: 0.875rem;
+            z-index: 2;
         }
-        
-        .step-arrow::after {
-            content: '';
-            position: absolute;
-            bottom: -8px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 0;
-            height: 0;
-            border-left: 6px solid transparent;
-            border-right: 6px solid transparent;
-            border-top: 8px solid #e11d48;
+
+        /* Number circle next to titles */
+        .step-number-circle {
+            background: #ed1c24;
+            color: #fff;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.25rem;
         }
-        
-        .timeline-step:last-child .step-arrow {
-            display: none;
+
+        /* Connector between timeline steps */
+        .connector {
+            margin-top: 2rem;
+            margin-bottom: 2rem;
+        }
+        .connector .fa-arrow-right {
+            font-size: 1.75rem;
+            color: #ed1c24;
         }
         
         @media (max-width: 768px) {
+            .connector {
+                display: none;
+            }
             .timeline-step {
                 grid-template-columns: 1fr;
                 gap: 1.5rem;
@@ -500,14 +513,17 @@
                 <!-- Step 1 -->
                 <div class="timeline-step relative">
                     <div class="step-image-wrapper">
-                        <img src="/media/images/step-1-select.png" alt="Identifying & Selecting Your Vehicle" class="step-image" />
+                        <img src="{% static 'images/Selectvehicle.jpg' %}" alt="Identifying & Selecting Your Vehicle" class="step-image" />
+                        <div class="step-tag">Step 1</div>
                     </div>
                     <div class="step-glass-content">
-                        <div class="step-badge">1</div>
-                        <h3 class="step-title">Identifying & Selecting Your Vehicle</h3>
+                        <div class="step-header flex items-center gap-4">
+                            <div class="step-number-circle">1</div>
+                            <h3 class="step-title">Identifying & Selecting Your Vehicle</h3>
+                        </div>
                         <p class="step-subtitle">Browse and choose from thousands of quality vehicles in Japan</p>
                         <p class="step-description">
-                            Gain access to the best deals from Japanese auctions and verified dealers with expert guidance
+                            Gain real-time access to the best deals from Japanese auctions and verified dealers with expert guidance
                         </p>
                         <div class="step-features">
                             <div class="step-feature">
@@ -520,24 +536,35 @@
                             </div>
                             <div class="step-feature">
                                 <i class="fas fa-check-circle"></i>
+                                <span>Real-time availability and competitive pricing</span>
+                            </div>
+                            <div class="step-feature">
+                                <i class="fas fa-check-circle"></i>
                                 <span>Expert guidance on selecting the right vehicle</span>
                             </div>
                         </div>
                     </div>
-                    <div class="step-arrow"></div>
+                    <div class="step-arrow absolute right-[-2rem] top-1/2 transform -translate-y-1/2 flex items-center gap-2">
+                        <div class="h-px w-16 bg-gradient-to-r from-transparent via-[#e11d48] to-transparent"></div>
+                        <i class="fas fa-arrow-right text-[#e11d48]"></i>
+                        <div class="h-px w-16 bg-gradient-to-r from-transparent via-[#e11d48] to-transparent"></div>
+                    </div>
                 </div>
 
                 <!-- Step 2 -->
                 <div class="timeline-step reverse relative">
                     <div class="step-image-wrapper">
-                        <img src="/media/images/step-2-payment.png" alt="Payment & Purchase in Japan" class="step-image" />
+                        <img src="{% static 'images/creditcards.jpg' %}" alt="Payment & Purchase in Japan" class="step-image" />
+                        <div class="step-tag">Step 2</div>
                     </div>
                     <div class="step-glass-content">
-                        <div class="step-badge">2</div>
-                        <h3 class="step-title">Payment & Purchase in Japan</h3>
+                        <div class="step-header flex items-center gap-4">
+                            <div class="step-number-circle">2</div>
+                            <h3 class="step-title">Payment & Purchase in Japan</h3>
+                        </div>
                         <p class="step-subtitle">Secure payment processing with transparent pricing</p>
                         <p class="step-description">
-                            Complete the purchase with multiple secure payment methods and transparent cost breakdown
+                            Complete the purchase with multiple secure payment methods, instant confirmation, and a transparent cost breakdown
                         </p>
                         <div class="step-features">
                             <div class="step-feature">
@@ -552,19 +579,30 @@
                                 <i class="fas fa-check-circle"></i>
                                 <span>Official purchase documentation provided</span>
                             </div>
+                            <div class="step-feature">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Instant confirmation and receipt</span>
+                            </div>
                         </div>
                     </div>
-                    <div class="step-arrow"></div>
+                    <div class="step-arrow absolute right-[-2rem] top-1/2 transform -translate-y-1/2 flex items-center gap-2">
+                        <div class="h-px w-16 bg-gradient-to-r from-transparent via-[#e11d48] to-transparent"></div>
+                        <i class="fas fa-arrow-right text-[#e11d48]"></i>
+                        <div class="h-px w-16 bg-gradient-to-r from-transparent via-[#e11d48] to-transparent"></div>
+                    </div>
                 </div>
 
                 <!-- Step 3 -->
                 <div class="timeline-step relative">
                     <div class="step-image-wrapper">
-                        <img src="/media/images/step-3-inspection.png" alt="Professional Inspection" class="step-image" />
+                        <img src="{% static 'images/inspection.jpg' %}" alt="Professional Inspection" class="step-image" />
+                        <div class="step-tag">Step 3</div>
                     </div>
                     <div class="step-glass-content">
-                        <div class="step-badge">3</div>
-                        <h3 class="step-title">Professional Inspection</h3>
+                        <div class="step-header flex items-center gap-4">
+                            <div class="step-number-circle">3</div>
+                            <h3 class="step-title">Professional Inspection</h3>
+                        </div>
                         <p class="step-subtitle">Comprehensive pre-shipment vehicle inspection in Japan</p>
                         <p class="step-description">
                             Our certified technicians perform thorough inspections with detailed documentation
@@ -580,24 +618,35 @@
                             </div>
                             <div class="step-feature">
                                 <i class="fas fa-check-circle"></i>
+                                <span>Interior condition verification</span>
+                            </div>
+                            <div class="step-feature">
+                                <i class="fas fa-check-circle"></i>
                                 <span>Detailed photo documentation provided</span>
                             </div>
                         </div>
                     </div>
-                    <div class="step-arrow"></div>
+                    <div class="step-arrow absolute right-[-2rem] top-1/2 transform -translate-y-1/2 flex items-center gap-2">
+                        <div class="h-px w-16 bg-gradient-to-r from-transparent via-[#e11d48] to-transparent"></div>
+                        <i class="fas fa-arrow-right text-[#e11d48]"></i>
+                        <div class="h-px w-16 bg-gradient-to-r from-transparent via-[#e11d48] to-transparent"></div>
+                    </div>
                 </div>
 
                 <!-- Step 4 -->
                 <div class="timeline-step reverse relative">
                     <div class="step-image-wrapper">
-                        <img src="/media/images/step-4-shipping.png" alt="Shipping from Japan" class="step-image" />
+                        <img src="{% static 'images/shipping.jpg' %}" alt="Shipping from Japan" class="step-image" />
+                        <div class="step-tag">Step 4</div>
                     </div>
                     <div class="step-glass-content">
-                        <div class="step-badge">4</div>
-                        <h3 class="step-title">Shipping from Japan</h3>
+                        <div class="step-header flex items-center gap-4">
+                            <div class="step-number-circle">4</div>
+                            <h3 class="step-title">Shipping from Japan</h3>
+                        </div>
                         <p class="step-subtitle">Reliable ocean freight to Mombasa Port</p>
                         <p class="step-description">
-                            Your vehicle is securely loaded and tracked throughout the 4-6 week ocean journey
+                            Your vehicle is securely loaded and tracked throughout the estimated 4–6 week ocean journey
                         </p>
                         <div class="step-features">
                             <div class="step-feature">
@@ -610,24 +659,35 @@
                             </div>
                             <div class="step-feature">
                                 <i class="fas fa-check-circle"></i>
+                                <span>Estimated 4-6 weeks transit time</span>
+                            </div>
+                            <div class="step-feature">
+                                <i class="fas fa-check-circle"></i>
                                 <span>Full marine insurance coverage</span>
                             </div>
                         </div>
                     </div>
-                    <div class="step-arrow"></div>
+                    <div class="step-arrow absolute right-[-2rem] top-1/2 transform -translate-y-1/2 flex items-center gap-2">
+                        <div class="h-px w-16 bg-gradient-to-r from-transparent via-[#e11d48] to-transparent"></div>
+                        <i class="fas fa-arrow-right text-[#e11d48]"></i>
+                        <div class="h-px w-16 bg-gradient-to-r from-transparent via-[#e11d48] to-transparent"></div>
+                    </div>
                 </div>
 
                 <!-- Step 5 -->
                 <div class="timeline-step relative">
                     <div class="step-image-wrapper">
-                        <img src="/media/images/step-5-manifest.png" alt="Manifest Submission" class="step-image" />
+                        <img src="{% static 'images/Ports.png' %}" alt="Manifest Submission" class="step-image" />
+                        <div class="step-tag">Step 5</div>
                     </div>
                     <div class="step-glass-content">
-                        <div class="step-badge">5</div>
-                        <h3 class="step-title">Manifest Submission</h3>
+                        <div class="step-header flex items-center gap-4">
+                            <div class="step-number-circle">5</div>
+                            <h3 class="step-title">Manifest Submission</h3>
+                        </div>
                         <p class="step-subtitle">Official documentation upon arrival in Kenyan waters</p>
                         <p class="step-description">
-                            We prepare all necessary documentation and notify relevant authorities
+                            We prepare all necessary documentation and notify Kenya Ports Authority and customs upon arrival
                         </p>
                         <div class="step-features">
                             <div class="step-feature">
@@ -642,22 +702,33 @@
                                 <i class="fas fa-check-circle"></i>
                                 <span>Import declaration filing</span>
                             </div>
+                            <div class="step-feature">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Arrival notification to customs</span>
+                            </div>
                         </div>
                     </div>
-                    <div class="step-arrow"></div>
+                    <div class="step-arrow absolute right-[-2rem] top-1/2 transform -translate-y-1/2 flex items-center gap-2">
+                        <div class="h-px w-16 bg-gradient-to-r from-transparent via-[#e11d48] to-transparent"></div>
+                        <i class="fas fa-arrow-right text-[#e11d48]"></i>
+                        <div class="h-px w-16 bg-gradient-to-r from-transparent via-[#e11d48] to-transparent"></div>
+                    </div>
                 </div>
 
                 <!-- Step 6 -->
                 <div class="timeline-step reverse relative">
                     <div class="step-image-wrapper">
-                        <img src="/media/images/step-6-tax.png" alt="KRA Tax Payment" class="step-image" />
+                        <img src="{% static 'images/KRA.jpg' %}" alt="KRA Tax Payment" class="step-image" />
+                        <div class="step-tag">Step 6</div>
                     </div>
                     <div class="step-glass-content">
-                        <div class="step-badge">6</div>
-                        <h3 class="step-title">KRA Tax Payment</h3>
+                        <div class="step-header flex items-center gap-4">
+                            <div class="step-number-circle">6</div>
+                            <h3 class="step-title">KRA Tax Payment</h3>
+                        </div>
                         <p class="step-subtitle">Import duty and tax settlement with Kenya Revenue Authority</p>
                         <p class="step-description">
-                            Accurate duty calculation and complete tax processing with official KRA clearance
+                            Accurate duty calculation, VAT and excise processing and complete tax clearance with official KRA documentation
                         </p>
                         <div class="step-features">
                             <div class="step-feature">
@@ -670,24 +741,35 @@
                             </div>
                             <div class="step-feature">
                                 <i class="fas fa-check-circle"></i>
+                                <span>VAT and excise duty payment</span>
+                            </div>
+                            <div class="step-feature">
+                                <i class="fas fa-check-circle"></i>
                                 <span>KRA receipt and clearance documents</span>
                             </div>
                         </div>
                     </div>
-                    <div class="step-arrow"></div>
+                    <div class="step-arrow absolute right-[-2rem] top-1/2 transform -translate-y-1/2 flex items-center gap-2">
+                        <div class="h-px w-16 bg-gradient-to-r from-transparent via-[#e11d48] to-transparent"></div>
+                        <i class="fas fa-arrow-right text-[#e11d48]"></i>
+                        <div class="h-px w-16 bg-gradient-to-r from-transparent via-[#e11d48] to-transparent"></div>
+                    </div>
                 </div>
 
                 <!-- Step 7 -->
                 <div class="timeline-step relative">
                     <div class="step-image-wrapper">
-                        <img src="/media/images/step-7-ntsa.png" alt="NTSA Registration" class="step-image" />
+                        <img src="{% static 'images/ntsa.png' %}" alt="NTSA Registration" class="step-image" />
+                        <div class="step-tag">Step 7</div>
                     </div>
                     <div class="step-glass-content">
-                        <div class="step-badge">7</div>
-                        <h3 class="step-title">NTSA Registration</h3>
+                        <div class="step-header flex items-center gap-4">
+                            <div class="step-number-circle">7</div>
+                            <h3 class="step-title">NTSA Registration</h3>
+                        </div>
                         <p class="step-subtitle">Vehicle registration with National Transport and Safety Authority</p>
                         <p class="step-description">
-                            Complete NTSA registration process and receive your official number plates
+                            Complete the NTSA registration process, book your vehicle inspection at an authorized centre and receive your official number plates
                         </p>
                         <div class="step-features">
                             <div class="step-feature">
@@ -700,33 +782,48 @@
                             </div>
                             <div class="step-feature">
                                 <i class="fas fa-check-circle"></i>
+                                <span>Vehicle inspection booking at authorized center</span>
+                            </div>
+                            <div class="step-feature">
+                                <i class="fas fa-check-circle"></i>
                                 <span>NTSA compliance certificate</span>
                             </div>
                         </div>
                     </div>
-                    <div class="step-arrow"></div>
+                    <div class="step-arrow absolute right-[-2rem] top-1/2 transform -translate-y-1/2 flex items-center gap-2">
+                        <div class="h-px w-16 bg-gradient-to-r from-transparent via-[#e11d48] to-transparent"></div>
+                        <i class="fas fa-arrow-right text-[#e11d48]"></i>
+                        <div class="h-px w-24 bg-gradient-to-r from-transparent via-[#e11d48] to-transparent"></div>
+                    </div>
                 </div>
 
                 <!-- Step 8 -->
                 <div class="timeline-step reverse">
                     <div class="step-image-wrapper">
-                        <img src="/media/images/step-8-delivery.png" alt="Port Clearance & CFS Release" class="step-image" />
+                        <img src="/media/images/clearance.jpg" alt="Port Clearance & CFS Release" class="step-image" />
+                        <div class="step-tag">Step 8</div>
                     </div>
                     <div class="step-glass-content">
-                        <div class="step-badge">8</div>
-                        <h3 class="step-title">Port Clearance & CFS Release</h3>
-                        <p class="step-subtitle">Final clearance and vehicle delivery</p>
+                        <div class="step-header flex items-center gap-4">
+                            <div class="step-number-circle">8</div>
+                            <h3 class="step-title">Port Clearance & CFS Release</h3>
+                        </div>
+                        <p class="step-subtitle">Final clearance and vehicle delivery from Mombasa Port</p>
                         <p class="step-description">
-                            Your vehicle is cleared from customs and delivered to your desired location
+                            Your vehicle is cleared from customs in Mombasa, port handling fees settled and delivered to your desired location
                         </p>
                         <div class="step-features">
                             <div class="step-feature">
                                 <i class="fas fa-check-circle"></i>
-                                <span>Customs verification and clearance</span>
+                                <span>Customs verification and clearance at Mombasa</span>
                             </div>
                             <div class="step-feature">
                                 <i class="fas fa-check-circle"></i>
                                 <span>Container Freight Station (CFS) documentation</span>
+                            </div>
+                            <div class="step-feature">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Port handling and clearance fees settlement</span>
                             </div>
                             <div class="step-feature">
                                 <i class="fas fa-check-circle"></i>
